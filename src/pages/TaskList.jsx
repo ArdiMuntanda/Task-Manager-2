@@ -7,7 +7,7 @@ import authMiddleware from '../supabase/authMiddleware';
 function TaskList() {
     const [tasks,setTasks] = useState([]);
     const user = authMiddleware(); 
-    console.log(user); 
+    // console.log(user); 
 
     useEffect(()=>{
         fetchTasks()
@@ -15,8 +15,8 @@ function TaskList() {
 
     async function fetchTasks() {
         let {data,error} = await supabase.from('tasks').select().order('created_at', { ascending: false });
-        console.log(data);
-        console.log(error)
+        // console.log(data);
+        // console.log(error)
         if(data !== null) {
             setTasks(data);
         }
@@ -46,8 +46,8 @@ function TaskList() {
     async function deleteTask(id) {
         // Delete the task in the database
         const {data, error} = await supabase.from('tasks').delete().eq("id", id);
-        console.log(data);
-        console.log(error);
+        // console.log(data);
+        // console.log(error);
         // Delete the task in the state 
         if(error === null) {
             setTasks((old) => {
@@ -57,7 +57,7 @@ function TaskList() {
                         newState.push(obj)
                     }
                 });
-                console.log(newState);
+                // console.log(newState);
                 return newState;
             })
         }

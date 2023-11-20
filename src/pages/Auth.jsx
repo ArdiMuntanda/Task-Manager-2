@@ -75,7 +75,7 @@ function Auth() {
 
             {isSigningin ? <p>I dont have an account.<strong onClick={()=>{setIsigning(!isSigningin)}} className='cursor-pointer text-blue-700'>Signup</strong></p> : null}
             
-            <button onClick={handleAuth} className='bg-blue-700 text-white rounded py-1 px-5 my-4 cursor-pointer'>{isSigningin ? "Sign in" : "Sign up"}</button>
+            <button onClick={handleAuth} className='bg-blue-700 text-white rounded py-1 px-5 my-4 cursor-pointer hover:opacity-80'>{isSigningin ? "Sign in" : "Sign up"}</button>
             {error !== "" ? <p className='text-blue-700'>{error}</p> : null}
         </div>
     </section>

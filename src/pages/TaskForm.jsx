@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import supabase from '../supabase/supabase';
 import { useNavigate, useParams } from 'react-router-dom';
+import authMiddleware from "../supabase/authMiddleware"
 
 
 function TaskForm() {
@@ -10,6 +11,7 @@ function TaskForm() {
     const [error, sertError] = useState("");
     const {id} = useParams(); 
     const navigate = useNavigate();
+    const user = authMiddleware(); 
     
     useEffect(()=>{
       if(id) {
@@ -40,7 +42,7 @@ function TaskForm() {
             description: description,
             is_completed: false, 
          });
-         console.log(error);
+        //  console.log(error.message);
          if(error === null) {
             navigate('/tasks')
          } else {
@@ -49,10 +51,11 @@ function TaskForm() {
       } else {
         const {error} = await supabase.from('tasks').update({title: title,
           description: description}).eq("id", id);
-          console.log(error); 
-
+          // console.log(error); 
           if(error === null) {
             navigate('/tasks')
+         } else {
+            setError(error.message)
          }
       }
     }
@@ -66,10 +69,11 @@ function TaskForm() {
         <input type="text" className=':focus outline-none text-lg' placeholder="Create a Title " onChange={(e)=>{const newtitle = e.target.value; setTitle(newtitle); }} value={title} /><br /><br />
         
         <label className='text-sm'>Description</label><br />
-        <textarea placeholder='Describe the task' name="description" className='w-full  :focus outline-none text-lg' onChange={(e)=>{const newDescrpt = e.target.value; setDescription(newDescrpt); }} value={description} > </textarea><br /><br />
+        <textarea cols={25} rows={4} placeholder='Describe the task' name="description" className='w-full  :focus outline-none text-lg' onChange={(e)=>{const newDescrpt = e.target.value; setDescription(newDescrpt); }} value={description} > </textarea><br /><br />
         
-        <button onClick={handleFormSubmit} className='bg-blue-700 text-white rounded py-1 px-5 my-4 cursor-pointer'>Save</button>
-      {error !== "" ? <p className='py-2 text-blue-700 text-md'>{error}</p> : null }
+        <button onClick={handleFormSubmit} className='bg-blue-700 hover:opacity-80 text-white rounded py-1 px-5 my-4 cursor-pointer'>Save</button>
+        
+        {error !== "" ? <p className='py-2 text-blue-700  text-md'>{error}</p> : null }
 
     </section>
   </>
