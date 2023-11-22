@@ -5,7 +5,15 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        'primary': '#1d4ed8',
+      },
+      fontFamily: {
+        'title': ['Josefin Sans', 'sans-serif'], 
+        'body': ['Open Sans', 'sans-serif'],
+      },
+    },
   },
   plugins: [],
 }

@@ -29,8 +29,8 @@ function Header() {
     }
 
   return (
-    <header className='width-full flex items-center justify-between my-3 px-6' >
-        <h2 className='font-bold text-lg px-3 text-blue-700 cursor-pointer' onClick={() =>{navigate('/')}}>TASK MANAGER</h2>
+    <header className='width-full flex items-center justify-between my-3 px-6 font-body' >
+        <h2 className='font-bold text-lg px-3 text-primary font-title cursor-pointer' onClick={() =>{navigate('/')}}>TASK MANAGER</h2>
         {user !== null ? <div className='font-bold mx-8 cursor-pointer' onClick={() => setUserMenu(!isUserMenuOpen)} >
           {user}
           {isUserMenuOpen 
@@ -47,8 +47,8 @@ function Header() {
           : null}
           </div>
            : <div>
-            <Button text="Signup" color="black" to="/auth/signup" />
-            <Button text="LogIn" color="blue" to="/auth/signin" />
+            <Button text="Sign up" color="black" to="/auth/signup" />
+            <Button text="Log In" color="blue" to="/auth/signin" />
         </div>
         }
         

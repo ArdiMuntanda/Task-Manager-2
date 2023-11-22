@@ -59,24 +59,24 @@ function Auth() {
     }
 
   return <>
-    <section className='w-full h-full bg-black absolute opacity-80 grid place-items-center top-0'>
+    <section className='w-full h-full bg-black absolute opacity-80 grid place-items-center top-0 font-body'>
         <div className="bg-white z-100 opacity-100 rounded shadow-x p-8 min-w-fit w-1/2 mx-auto mb-10">
-            <h2 className='font-bold text-xl my-3'>{isSigningin ? "Sign in" : "Sign up"}</h2>
+            <h2 className='font-bold font-title text-xl my-3'>{isSigningin ? "Sign in" : "Sign up"}</h2>
 
             <p>Get access to your top notch task manager.</p>
             
-            <div className={`w-11/12 border-b-2  ${isOnFocus === "email" ? "border-blue-700" : "border-gray-500 "}  my-4`} >
+            <div className={`w-11/12 border-b-2  ${isOnFocus === "email" ? "border-primary" : "border-gray-500 "}  my-4`} >
                 <input type="text" onFocus={(event)=>setIsOnFocus(event.target.name)} className='w-full letter-20 focus:outline-none ' name="email" onChange={handleEmailChange} value={email} placeholder='Enter your email adresse'/><br />
             </div>
 
-            <div className={`w-11/12 border-b-2 ${isOnFocus === "password" ? "border-blue-700" : "border-gray-500 "} mb-4`}>
+            <div className={`w-11/12 border-b-2 ${isOnFocus === "password" ? "border-primary" : "border-gray-500 "} mb-4`}>
                 <input type="password" onFocus={(event)=>setIsOnFocus(event.target.name)} className='w-full letter-20 :focus outline-none' name="password" onChange={handlePassChange} value={password} placeholder='Enter your password'/><br />
             </div>
 
-            {isSigningin ? <p>I dont have an account.<strong onClick={()=>{setIsigning(!isSigningin)}} className='cursor-pointer text-blue-700'>Signup</strong></p> : null}
+            {isSigningin ? <p>I dont have an account.<strong onClick={()=>{setIsigning(!isSigningin)}} className='cursor-pointer text-primary'>Signup</strong></p> : null}
             
-            <button onClick={handleAuth} className='bg-blue-700 text-white rounded py-1 px-5 my-4 cursor-pointer hover:opacity-80'>{isSigningin ? "Sign in" : "Sign up"}</button>
-            {error !== "" ? <p className='text-blue-700'>{error}</p> : null}
+            <button onClick={handleAuth} className='bg-primary text-white rounded py-1 px-5 my-4 cursor-pointer hover:opacity-80'>{isSigningin ? "Sign in" : "Sign up"}</button>
+            {error !== "" ? <p className='text-primary'>{error}</p> : null}
         </div>
     </section>
     </>

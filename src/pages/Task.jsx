@@ -18,12 +18,12 @@ function Task(props) {
    }
   
   return <>
-    <div className={`flex items-center justify-between border-solid border-2  rounded  py-2 px-4 ${props.task.is_completed ? "border-blue-700" : "border-gray-400 hover:border-gray-500 "} my-3`} >
+    <div className={`flex items-center font-body justify-between border-solid border-2  rounded  py-2 px-4 ${props.task.is_completed ? "border-primary" : "border-gray-400 hover:border-gray-500 "} my-3`} >
         <div className='w-3/4'>
           <section className='flex items-center '>
             <CompleteButton state={props.task} callback={props.setCompleted} />
             <div >
-              <h2 className='font-bold cursor-pointer' onClick={handleOpen}>{props.task.title}</h2>
+              <h2 className='font-bold  cursor-pointer' onClick={handleOpen}>{props.task.title}</h2>
               <p className='text-sm cursor-pointer' onClick={handleOpen}>{isOpen ? props.task.description : truncate(props.task.description, 25)}</p>
             </div>
           </section>

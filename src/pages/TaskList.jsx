@@ -67,7 +67,7 @@ function TaskList() {
   return <>
     <section className='w-11/12 sm:w-2/3  mx-auto mt-10'>
         <header className='flex items-center justify-between'>
-            <h2 className='font-bold text-xl'>My Tasks</h2>    
+            <h2 className='font-bold font-title text-xl'>My Tasks</h2>    
             <Button text='+ New Task' to="/tasks/new" color="blue" />
         </header>
         <section className='mt-5'>

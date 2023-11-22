@@ -63,7 +63,7 @@ function TaskForm() {
   return <>
     <section className='w-11/12 sm:w-2/3 mx-auto mt-8 p-4'>
 
-        <h2 className='font-bold text-xl mb-4'>{isNewTask ? "New Task" : "Edit Task"}</h2>
+        <h2 className='font-bold text-xl mb-4 font-title'>{isNewTask ? "New Task" : "Edit Task"}</h2>
 
         <label  className='text-sm'>Title</label><br />
         <input type="text" className=':focus outline-none text-lg' placeholder="Create a Title " onChange={(e)=>{const newtitle = e.target.value; setTitle(newtitle); }} value={title} /><br /><br />
