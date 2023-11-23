@@ -12,7 +12,9 @@ function Header() {
       supabase.auth.getSession().then((response)=>{
         let data = response.data.session.user.email;
         setUser(data);
-      }).catch((error) => console.log(error));
+      }).catch((error) => {
+        console.log(error);
+      });
 
       supabase.auth.onAuthStateChange((event,session) => {
         if(event === "SIGNED_OUT") {

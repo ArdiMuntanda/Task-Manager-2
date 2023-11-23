@@ -70,7 +70,7 @@ function TaskList() {
             <h2 className='font-bold font-title text-xl'>My Tasks</h2>    
             <Button text='+ New Task' to="/tasks/new" color="blue" />
         </header>
-        <section className='mt-5'>
+        <section className='mt-5 overflow-auto'>
             {tasks.map((task) => {
                 return <Task  key={task.id} task={task} setCompleted={setCompleted} delete={deleteTask} />
                 

@@ -12,7 +12,7 @@ function App() {
 
   return (
     <>
-      <div className=''>
+      <div className='overflow-y-none'>
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />

@@ -12,7 +12,10 @@ function authMiddleware() {
             setUser(email);
             if(user === null) { navigate("/auth"); }
         })
-        .catch((error) => console.log(error));
+        .catch((error) => {
+            console.log(error);
+            navigate("/auth");
+        });
     
         supabase.auth.onAuthStateChange((event,session) => {
             if(event === "SIGNED_OUT") {
